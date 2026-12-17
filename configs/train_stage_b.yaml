@@ -1,0 +1,9 @@
+# Stage B: continue from the Stage A best adapter on the full SFT mix.
+inherit: train_stage_a.yaml
+run_name: stage_b
+init_adapter: outputs/stage_a/best
+groups: null          # full train.jsonl mix
+eval_groups: null     # full dev mix (sampled)
+output_dir: outputs/stage_b
+num_train_epochs: 2
+learning_rate: 5.0e-5

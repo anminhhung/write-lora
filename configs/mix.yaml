@@ -1,0 +1,63 @@
+# SFT mix (Task 11 brief + controller addendum R27/R7/R11/R14/R33). Consumed by vrw.sft.mix.
+total_train: 250000
+
+# Group shares of train. Groups with no data (asr_real; real_pseudo was dropped entirely) are
+# renormalized proportionally over the remaining groups (R7) and listed in the data card.
+groups:
+  pair_general: 0.35
+  asr_real: 0.05
+  synthetic_domain: 0.40
+  identity: 0.20
+
+# pair_general: train-split pairs (meta.split not test/dev). Equal-share water-filling across
+# sources, each capped at a fraction of the group (diversity), and by availability x upsample.
+pair_sources:
+  include: [vilexnorm, coung21, shynbui, tourmii_errors, iamhieu_spell, votrongtinh_spell,
+            owennn_diacritics, ducbinh31, teencode_216k, devnguyen_address, devnguyen_bizname]
+  cap_default: 0.25
+  caps: {teencode_216k: 0.12, shynbui: 0.08, tourmii_errors: 0.25}
+  upsample: {vilexnorm: 2}
+  take_all: [owennn_diacritics]
+
+# asr_real has no data source (Task 10 dropped) -> renormalized away.
+asr_sources: []
+
+# synthetic_domain per-domain shares (% of total in the plan). Domains without clean text
+# (cskh, telecom) are renormalized over present domains.
+domain_shares: {y_te: 8, tai_chinh: 7, kinh_te: 5, sales: 6, cskh: 5, telecom: 6, phap_ly: 4, chung: 2}
+
+# How many times one clean record may be noised for train (different seed/profile each time).
+# R38: every domain may reuse a record twice (tai_chinh 5x); each reuse gets a new per-sample seed and
+# the next profile of a per-record weighted profile permutation. Leftover quota is renormalized.
+max_reuse: {default: 2, tai_chinh: 5}
+
+# Noise-profile mix for synthetic samples; null -> use `share` from noise_profiles.yaml.
+profiles: null
+
+holdout:
+  test_per_domain: 1000
+  dev_per_domain: 500
+  per_domain: {tai_chinh: {test: 150, dev: 50}}
+  max_doc_frac: 0.20        # never hold out more than this fraction of a domain's docs
+  max_records_per_doc: 3    # records taken from one held-out doc (rest of the doc is discarded)
+  test_identity: 2000
+
+# Existing eval sets -> frozen test files (records with meta.split == test).
+fixed_tests: {vsec: vsec, asr: asr_corr, owennn: owennn_diacritics}
+# Pair dev sets (meta.split == dev) added to dev.
+pair_dev_sources: [coung21, owennn_diacritics]
+
+paragraph_share: 0.10       # R14 target (test requires >= 0.08); paragraph records are upsampled if needed
+tag_dropout: 0.3
+max_tokens: 1024            # full chat-template render (system+user with tag+assistant)
+decontam_ngram: 8
+pool_cap: 150000            # per-domain candidate cap before filtering (never binding for quotas)
+
+paths:
+  clean: data/clean
+  glossary: data/glossary
+  confusions: data/pairs/confusions.json
+  profiles: configs/noise_profiles.yaml
+  tokenizer: ckpt/minicpm5-tokenizer
+  out: data/sft
+  reports: data/reports

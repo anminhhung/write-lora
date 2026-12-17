@@ -1,0 +1,9 @@
+# Stage B on Qwen4: continue from the Stage A best adapter on the full SFT mix.
+inherit: train_stage_a_qwen4.yaml
+run_name: stage_b_qwen4
+init_adapter: outputs/stage_a_qwen4/best
+groups: null          # full train.jsonl mix
+eval_groups: null     # full dev mix (sampled)
+output_dir: outputs/stage_b_qwen4
+num_train_epochs: 2
+learning_rate: 5.0e-5

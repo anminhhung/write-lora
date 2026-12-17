@@ -1,0 +1,41 @@
+# Noise profiles for synthetic (noisy -> clean) pairs. Decided in Task 7 (see plan table).
+# density:
+#   per_sentence: [values, weights]  -> number of edits per sentence (capped at ~1 per 4 words)
+#   token_rate: [lo, hi]             -> edits = U(lo, hi) * words, stochastic rounding, >= 1 per text
+# ops: name -> {weight, params}; an op that finds nothing to edit in a sentence is dropped for that
+#   sentence and the remaining weights are renormalized.
+# space_error split (khoảng -> kho ảng) is off: review showed it reads as junk (ngư ời, Hã y).
+# always: ops applied to the whole text after the weighted ops.
+# share: proportion of this profile in the synthetic set (consumed by Task 11).
+llm:
+  share: 0.40
+  density: {per_sentence: [[1, 2, 3], [0.5, 0.35, 0.15]]}
+  ops:
+    tone_confusion: {weight: 0.30}
+    dialect_swap: {weight: 0.25}
+    term_corrupt: {weight: 0.25, params: {plausible: true}}
+    space_error: {weight: 0.10, params: {merge: 0.7, split: 0.0, punct: 0.3}}
+    confusion_mined: {weight: 0.10, params: {table: confusion, plausible: true}}
+chat:
+  share: 0.25
+  density: {token_rate: [0.08, 0.20]}
+  ops:
+    teencode: {weight: 0.30}
+    drop_diacritics_word: {weight: 0.20}
+    keyboard_typo: {weight: 0.20}
+    telex_leak: {weight: 0.10}
+    confusion_mined: {weight: 0.20, params: {table: all}}
+asr:
+  share: 0.25
+  density: {token_rate: [0.05, 0.15]}
+  always: [lower_strip_punct]
+  ops:
+    dialect_swap: {weight: 0.30}
+    space_error: {weight: 0.05, params: {merge: 1.0, split: 0.0, punct: 0.0}}  # R31: .2 -> .05
+    term_corrupt: {weight: 0.30, params: {plausible: true, phonetic: true}}
+    tone_confusion: {weight: 0.20}
+nodiac:
+  share: 0.10
+  density: {none: true}
+  always: [drop_diacritics_all]
+  ops: {}

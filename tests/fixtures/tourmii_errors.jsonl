@@ -1,0 +1,4 @@
+{"noisy": "C0n u't Bằng Kiều chuyên la`m 'fó nha'y' ch0 nguời yêu cu?a bố.", "gt": "Con út Bằng Kiều chuyên làm 'phó nháy' cho người yêu của bố.", "type": "teencode", "_split": "train"}
+{"noisy": "Con út Bằng Kiềk chuyej làm 'phó nbáy' cho người yêu của bố.", "gt": "Con út Bằng Kiều chuyên làm 'phó nháy' cho người yêu của bố.", "type": "fat_finger", "_split": "train"}
+{"noisy": "Con út Bawfng Kiều chuyên làm 'phó nháy' cho nguwowfi yêu của bố.", "gt": "Con út Bằng Kiều chuyên làm 'phó nháy' cho người yêu của bố.", "type": "telex", "_split": "train"}
+{"noisy": "Con út Bằng Kiu chuyên làm 'phó nháy' cho người yêu của bố.", "gt": "Con út Bằng Kiều chuyên làm 'phó nháy' cho người yêu của bố.", "type": "edit_distance", "_split": "train"}

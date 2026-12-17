@@ -1,0 +1,4 @@
+{"input": "Tổ 22ấg Thuận Tiến B, Xã Thuận An, Thị xa Bình Minh, Tỉnh vĩnh Long", "output": "Tổ 22 ấp Thuận Tiến B, Xã Thuận An, Thị xã Bình Minh, Tỉnh Vĩnh Long", "_split": "train"}
+{"input": "So 45B/3 QuốcSlộ 57, ấp Thanh Mỹ 1, Xã Thanh đức, Huyện Long Hồ, Tỉnh Vĩnh Long", "output": "Số 45B/3 Quốc lộ 57, ấp Thanh Mỹ 1, Xã Thanh Đức, Huyện Long Hồ, Tỉnh Vĩnh Long", "_split": "train"}
+{"input": "121/2 Đường HồngHà,Phường 2, Quận Tân Bình, Thành phố Hồ Chí Minh", "output": "121/2 Đường Hồng Hà, Phường 2, Quận Tân Bình, Thành phố Hồ Chí Minh", "_split": "train"}
+{"input": "Ấp1, Xã Tân định, Thị Sxã Bến Cát, Tỉrh Bình Dương", "output": "Ấp 1, Xã Tân Định, Thị xã Bến Cát, Tỉnh Bình Dương", "_split": "train"}

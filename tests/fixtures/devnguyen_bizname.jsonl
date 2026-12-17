@@ -1,0 +1,4 @@
+{"input": "Chi Nhánh Công ty Cổ Phần Việt Ngân Tai iền Giang", "output": "Chi Nhánh Công ty Cổ Phần Việt Ngân Tại Tiền Giang", "_split": "train"}
+{"input": "Chi NhánhCôngty Co Phầm Phát Hành Sách Hà Tĩnh - Hiệud Sákch NhânJ Dân Huyện Va Quang", "output": "Chi Nhánh Công ty Cổ Phần Phát Hành Sách Hà Tĩnh - Hiệu Sách Nhân Dân Huyện Vũ Quang", "_split": "train"}
+{"input": "Công ty TNHH Một Thành Viên Tương Mại Trang TKí oội Thất PhoYg Gia", "output": "Công ty TNHH Một Thành Viên Thương Mại Trang Trí Nội Thất Phong Gia", "_split": "train"}
+{"input": "Côngty TNHH Khách SDn Anh Toàn", "output": "Công ty TNHH Khách Sạn Anh Toàn", "_split": "train"}

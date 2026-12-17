@@ -1,0 +1,5 @@
+{"source": "Phim dài toàng cảnh.", "target": "Phim dài toàn cảnh.", "_split": "train"}
+{"source": "Điểm wan tdọng nhất của Seisen chính àl hai thế hệ cấu thành nên câu chuyện của ló.", "target": "Điểm quan trọng nhất của Seisen chính là hai thế hệ cấu thành nên câu chuyện của nó.", "_split": "train"}
+{"source": "Có một trẻ được that tu tầng cao xuống để được thoát khỏi ngọn lửa.", "target": "Có một trẻ được thả từ tầng cao xuống để được thoát khỏi ngọn lửa.", "_split": "train"}
+{"source": "Ông Đìh wân gặp Ngư Huyềng Cơ lần đầu tiên khi Huyền Cơ còn đag giặt quần áo cho một ky viện ở thàh Trường An.", "target": "Ông Đình Quân gặp Ngư Huyền Cơ lần đầu tiên khi Huyền Cơ còn đang giặt quần áo cho một kỹ viện ở thành Trường An.", "_split": "test"}
+{"source": "Lịch sử hoạt dong.", "target": "Lịch sử hoạt động.", "_split": "test"}

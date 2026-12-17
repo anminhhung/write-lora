@@ -1,0 +1,405 @@
+# Dataset registry (probed 2026-12-07). See vrw/registry.py.
+vsec:
+  source: hf
+  hf_id: ura-hcmut/VSEC
+  configs: []
+  splits:
+  - test
+  kind:
+  - eval
+  domain: chung
+  columns:
+    src: text
+    tgt: correct
+  max_rows: null
+  license: cc-by-nc-nd-4.0
+  gated: false
+vilexnorm:
+  source: hf
+  hf_id: visolex/ViLexNorm
+  configs: []
+  splits: []
+  kind:
+  - pair
+  domain: chung
+  columns:
+    src: original
+    tgt: normalized
+  max_rows: null
+  license: unknown
+  gated: false
+coung21:
+  source: hf
+  hf_id: coung21/vi-spelling-correction
+  configs: []
+  splits:
+  - train
+  - test
+  kind:
+  - pair
+  domain: chung
+  columns:
+    src: source
+    tgt: target
+  max_rows: 150000
+  license: mit
+  gated: false
+shynbui:
+  source: hf
+  hf_id: ShynBui/Vietnamese_spelling_error
+  configs: []
+  splits: []
+  kind:
+  - pair
+  domain: chung
+  columns:
+    src: error_text
+    tgt: text
+  max_rows: 60000
+  license: apache-2.0
+  gated: false
+vifinqa:
+  source: hf
+  hf_id: AIGuruTinix/ViFinQA
+  configs: []
+  splits: []
+  kind:
+  - clean
+  - lexicon
+  domain: tai_chinh
+  columns:
+    question: question
+  max_rows: null
+  license: unknown
+  gated: false
+namsyntax_news:
+  source: hf
+  hf_id: NamSyntax/vietnamese-news-classification
+  configs: []
+  splits: []
+  kind:
+  - clean
+  domain:
+    '2': kinh_te
+    '4': kinh_te
+    '5': y_te
+    '8': phap_ly
+    '*': chung
+  columns:
+    text: text
+    label: label
+  max_rows: 120000
+  sample_mode: download
+  license: apache-2.0
+  gated: false
+vi_healthcare:
+  source: hf
+  hf_id: urnus11/Vietnamese-Healthcare
+  configs: []
+  splits:
+  - vinmec_article_content
+  - medical_qa
+  kind:
+  - clean
+  domain: y_te
+  columns:
+    url: url
+    title: title
+    content: content
+  max_rows: 40000
+  license: unknown
+  gated: true
+dqdung_medqa:
+  source: hf
+  hf_id: Dqdung205/medical-vietnamese-qa
+  configs: []
+  splits: []
+  kind:
+  - clean
+  domain: y_te
+  columns: &id001
+    question: question
+    answer: answer
+  max_rows: null
+  license: cc-by-sa-4.0
+  gated: false
+hungnm_medqa:
+  source: hf
+  hf_id: hungnm/vietnamese-medical-qa
+  configs: []
+  splits: []
+  kind:
+  - clean
+  domain: y_te
+  columns: *id001
+  max_rows: null
+  license: apache-2.0
+  gated: false
+bkai_news:
+  source: hf
+  hf_id: bkai-foundation-models/NewsCategory
+  configs: []
+  splits: []
+  kind:
+  - clean
+  domain:
+    Kinh doanh: kinh_te
+    Sức khỏe: y_te
+    Pháp luật: phap_ly
+    '*': chung
+  columns:
+    id: id
+    label: label
+    title: title
+    sapo: sapo
+    content: content
+  max_rows: 80000
+  license: apache-2.0
+  gated: true
+ecom_ner:
+  source: hf
+  hf_id: tnhyen/vietnamese-ecommerce-ner
+  configs: []
+  splits: []
+  files:
+  - train.jsonl
+  - validation.jsonl
+  - test.jsonl
+  kind:
+  - lexicon
+  - clean
+  domain: sales
+  columns:
+    text: text
+    entities: entities
+    id: id
+    quality: quality
+  max_rows: null
+  license: cc-by-nc-sa-4.0
+  gated: false
+vietent:
+  source: hf
+  hf_id: diepduclai/VietENT-Text
+  configs: []
+  splits: []
+  kind:
+  - clean
+  - lexicon
+  domain: y_te
+  columns:
+    text: text
+    term: term
+    group: group
+  max_rows: null
+  license: cc-by-4.0
+  gated: false
+asr_corr:
+  source: hf
+  hf_id: 522H0134-NguyenNhatHuy/vietnamese-asr-correction
+  configs: []
+  splits: []
+  kind:
+  - eval
+  domain: chung
+  columns:
+    src: src_whisper
+    tgt: gt
+  max_rows: null
+  license: unknown
+  gated: false
+vietmed:
+  source: hf
+  hf_id: leduckhai/VietMed
+  configs: []
+  splits: []
+  kind:
+  - asr
+  domain: y_te
+  columns:
+    audio: audio
+    text: text
+  max_rows: null
+  license: mit
+  gated: false
+finance_asr:
+  source: hf
+  hf_id: g-group-ai-lab/vi-asr-finance-test
+  configs: []
+  splits: []
+  kind:
+  - asr
+  - eval
+  domain: tai_chinh
+  columns:
+    audio: audio
+    text: text
+  max_rows: null
+  license: cc-by-nc-4.0
+  gated: false
+vihealthcorpus:
+  source: hf
+  hf_id: BookingCare/ViHealthCorpus
+  configs: []
+  splits: []
+  kind:
+  - clean
+  domain: y_te
+  columns:
+    text: content
+  max_rows: 30000
+  license: apache-2.0
+  gated: false
+ecom_alpaca:
+  source: hf
+  hf_id: 5CD-AI/Vietnamese-Ecommerce-Alpaca
+  configs: []
+  splits: []
+  kind:
+  - clean
+  domain: sales
+  columns:
+    text: output
+  max_rows: 20000
+  license: unknown
+  gated: false
+stock_symbols:
+  source: hf
+  hf_id: kjhq/Vietnam-Stock-Symbols-and-Metadata
+  configs: []
+  splits: []
+  kind:
+  - lexicon
+  domain: tai_chinh
+  columns:
+    symbol: symbol
+    name: name
+  max_rows: null
+  license: unknown
+  gated: false
+tourmii_errors:
+  source: hf
+  hf_id: tourmii/vietnamese-corrector-errors
+  configs: []
+  splits:
+  - train
+  kind:
+  - pair
+  domain: chung
+  columns:
+    src: noisy
+    tgt: gt
+    error_type: type
+  max_rows: 600000
+  license: apache-2.0
+  gated: false
+iamhieu_spell:
+  source: hf
+  hf_id: iAmHieu2012/vietnamese-spelling-correction-dataset
+  configs: []
+  splits:
+  - train
+  kind:
+  - pair
+  domain: chung
+  columns:
+    src: source
+    tgt: target
+  max_rows: 150000
+  license: unknown
+  gated: false
+votrongtinh_spell:
+  source: hf
+  hf_id: VoTrongTinh/nlp_vietnamese_spelling_v2
+  configs: []
+  splits:
+  - train
+  kind:
+  - pair
+  domain: chung
+  columns:
+    src: error_sentence
+    tgt: correct_sentence
+    error_type: label
+  max_rows: null
+  license: apache-2.0
+  gated: false
+owennn_diacritics:
+  source: hf
+  hf_id: Owennn298/vietnamese-diacritics-restoration
+  configs: []
+  splits:
+  - train
+  - validation
+  - test
+  kind:
+  - pair
+  domain: phap_ly
+  columns:
+    src: input
+    tgt: target
+    difficulty: difficulty
+  max_rows: null
+  license: cc-by-4.0
+  gated: false
+ducbinh31:
+  source: hf
+  hf_id: duc-binh/vietnamese-correction-3.1
+  configs: []
+  splits:
+  - train
+  kind:
+  - pair
+  domain: chung
+  columns:
+    src: input
+    tgt: output
+  max_rows: null
+  license: unknown
+  gated: false
+teencode_216k:
+  source: hf
+  hf_id: 52100176-NguyenTrongDat/Data_teencode
+  configs: []
+  splits:
+  - train
+  kind:
+  - pair
+  domain: chung
+  columns:
+    src: error_text
+    tgt: correct_text
+  max_rows: 60000
+  license: unknown
+  gated: false
+devnguyen_address:
+  source: hf
+  hf_id: devnguyen125/vi-address-correction
+  configs: []
+  splits:
+  - train
+  - test
+  kind:
+  - pair
+  domain: chung
+  columns:
+    src: input
+    tgt: output
+  max_rows: null
+  license: unknown
+  gated: false
+devnguyen_bizname:
+  source: hf
+  hf_id: devnguyen125/vi-business-name-correction
+  configs: []
+  splits:
+  - train
+  - test
+  kind:
+  - pair
+  domain: kinh_te
+  columns:
+    src: input
+    tgt: output
+  max_rows: null
+  license: unknown
+  gated: false

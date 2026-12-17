@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vrw"
+version = "0.1.0"
+description = "Vietnamese spelling-correction/rewrite training data pipeline"
+requires-python = ">=3.11"
+dependencies = [
+  "datasets",
+  "huggingface_hub",
+  "pyarrow",
+  "datasketch",
+  "rapidfuzz",
+  "regex",
+  "pyyaml",
+  "tqdm",
+  "httpx",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["vrw*"]
+
+[tool.pytest.ini_options]
+addopts = "-m 'not network'"
+testpaths = ["tests"]
+markers = ["network: tests that need network access"]
+
+[tool.setuptools.package-data]
+"vrw.noise" = ["*.tsv"]
